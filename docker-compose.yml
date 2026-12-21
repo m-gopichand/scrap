@@ -3,7 +3,7 @@
 
 services:
   minio:
-    # minio/minio is no longer on Docker Hub. This builds that same release.
+    # minio/minio is no longer published. Use the pinned community image and add curl.
     build:
       context: .
       dockerfile: Dockerfile.minio

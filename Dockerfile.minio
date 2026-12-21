@@ -1,24 +1,7 @@
-# Docker Hub no longer publishes minio/minio. Build the pinned release instead.
-FROM golang:1.24.8-bookworm AS build
+# Official minio/minio images are no longer published. Use the pinned community
+# rebuild of the same release, and add curl for the Compose health check.
+FROM alpine/minio:RELEASE.2025-10-15T17-29-55Z
 
-ARG MINIO_RELEASE=RELEASE.2025-10-15T17-29-55Z
-ENV CGO_ENABLED=0 GOFLAGS=-trimpath
-RUN go install -ldflags "-s -w \
-    -X github.com/minio/minio/cmd.ReleaseTag=${MINIO_RELEASE} \
-    -X github.com/minio/minio/cmd.Version=${MINIO_RELEASE} \
-    -X github.com/minio/minio/cmd.CopyrightYear=2025" \
-    "github.com/minio/minio@${MINIO_RELEASE}"
-
-FROM debian:bookworm-slim
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl \
-    && rm -rf /var/lib/apt/lists/*
-
-COPY --from=build /go/bin/minio /usr/bin/minio
-
-VOLUME ["/data"]
-EXPOSE 9000 9001
-
-ENTRYPOINT ["minio"]
-CMD ["server", "/data", "--console-address", ":9001"]
+USER root
+RUN apk add --no-cache curl
+USER minio
