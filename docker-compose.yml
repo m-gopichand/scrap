@@ -3,7 +3,7 @@
 
 services:
   minio:
-    # minio/minio is no longer published. Use the pinned community image and add curl.
+    # minio/minio is no longer published. Use the pinned community image, add curl, run as root.
     build:
       context: .
       dockerfile: Dockerfile.minio
