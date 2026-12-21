@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+__pycache__
+**/__pycache__
+*.py[cod]
+downloads
+downloads-uat
+downloads-mh
+downloads-mh-library
+.env
+.DS_Store
+**/.DS_Store
+*.md

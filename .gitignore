@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# MinIO credentials
+.env
+
+# Downloaded machine files
+downloads/
+downloads-mh/
+downloads-mh-library/
